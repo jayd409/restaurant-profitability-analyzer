@@ -1,31 +1,55 @@
 # Restaurant Profitability Analyzer
 
-Analyzes 28 menu items across 2 years of sales data. Burgers $13-19, steaks $35-46 with food cost 35-40%. Fri-Sat generate 40% of weekly revenue despite being 29% of hours—premium pricing opportunity.
+A busy restaurant isn't always a profitable one. This project looks at which menu items earn their place, how margins compare across the menu and which days bring in the most revenue.
 
-## Business Question
-Which menu items drive profitability and when should we adjust pricing?
+**Live case study:** https://jayd409.github.io/projects/restaurant-profitability-analyzer/
 
-## Key Findings
-- 28 menu items tracked: burgers $13-19 margin 45%, steaks $35-46 margin 38%
-- Food cost variance: burgers 25-30%, steaks 35-40% (proteins drive cost)
-- Day-of-week effect: Fri-Sat = 40% weekly revenue in 29% of hours (1.38x productivity)
-- Top item: premium burger variant = 22% of revenue; represents prime-time attachment
+## Business question
+Which menu items and days drive profit, and how do margins compare across the menu?
 
-## How to Run
+## Approach
+- Generates two years of daily sales for a casual-dining menu with item-level food costs and prices.
+- Calculates revenue, profit and margin after food cost by item, category and day of week.
+- Forecasts the next four weeks of demand for the top items.
+
+## Key results
+- 31 menu items over 730 days; average daily revenue $15,496.
+- Glass of Wine is the most profitable item, and drinks are the most profitable category (82.0% margin after food cost).
+- Steak brings in the most food revenue but has the lowest margin (69.0%).
+- Saturday and Sunday average roughly twice the revenue of Tuesday to Thursday.
+
+## Data
+Simulated with a fixed random seed, so every run produces identical results.
+
+## How to run
+Requires Python 3.9 or newer.
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-python3 main.py
+git clone https://github.com/jayd409/restaurant-profitability-analyzer.git
+cd restaurant-profitability-analyzer
+pip install -r requirements.txt
+python main.py
 ```
-Open `outputs/restaurant_dashboard.html` in your browser.
 
-## Project Structure
-- **data.py** - Menu and sales data generation
-- **forecast.py** - Demand forecasting by item
-- **analysis.py** - Profitability and margin analysis
-- **charts.py** - Item performance, day-of-week trends, margins
+Then open `outputs/restaurant_dashboard.html` in a browser.
 
-## Tech Stack
-Python, Pandas, NumPy, Matplotlib, Seaborn, SQLite
+## Outputs
+- `outputs/restaurant_dashboard.html`
+
+## Project structure
+```
+.gitignore
+analysis.py
+charts.py
+data.py
+forecast.py
+main.py
+requirements.txt
+utils.py
+```
+
+## Tech stack
+Python, pandas, NumPy, Matplotlib, Seaborn
 
 ## Author
-Jay Desai · [jayd409@gmail.com](mailto:jayd409@gmail.com) · [Portfolio](https://jayd409.github.io)
+Jay Desai · [desai.p.jay@gmail.com](mailto:desai.p.jay@gmail.com) · [Portfolio](https://jayd409.github.io) · [GitHub](https://github.com/jayd409)

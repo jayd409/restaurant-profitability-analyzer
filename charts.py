@@ -23,7 +23,7 @@ def top_items_chart(profit_df):
     """Chart 2: Top 10 items by revenue."""
     top_10 = top_items_by_metric(profit_df, 'revenue', 10)
     fig, ax = plt.subplots(figsize=(10, 5))
-    ax.barh(top_10['item_id'], top_10['revenue'], color='steelblue')
+    ax.barh(top_10['name'], top_10['revenue'], color='steelblue')
     ax.set_title('Top 10 Items by Revenue', fontsize=12, fontweight='bold')
     ax.set_xlabel('Revenue ($)')
     return fig
@@ -68,7 +68,8 @@ def forecast_top_items(forecast_df):
     """Chart 6: 4-week demand forecast (top 5 items)."""
     top_5 = forecast_df.nlargest(5, 'forecast_qty_4wk')
     fig, ax = plt.subplots(figsize=(10, 5))
-    ax.bar(top_5['item_id'], top_5['forecast_qty_4wk'], color='coral')
+    ax.bar(top_5['name'], top_5['forecast_qty_4wk'], color='coral')
+    ax.tick_params(axis='x', rotation=20)
     ax.set_title('4-Week Demand Forecast (Top 5 Items)', fontsize=12, fontweight='bold')
     ax.set_ylabel('Forecast Qty')
     ax.tick_params(axis='x', rotation=45)

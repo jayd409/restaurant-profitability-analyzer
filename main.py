@@ -11,9 +11,10 @@ sales_df = generate_sales(menu_df, days=730)
 profit_df = item_profitability(sales_df, menu_df)
 
 forecast_df = item_forecast(sales_df, weeks_ahead=4)
+forecast_df = forecast_df.merge(menu_df[['item_id', 'name']], on='item_id', how='left')
 
 daily_revenue = sales_df.groupby('date')['revenue'].sum().mean()
-top_item = profit_df.iloc[0]['item_id'] if len(profit_df) > 0 else 'N/A'
+top_item = profit_df.iloc[0]['name'] if len(profit_df) > 0 else 'N/A'
 margin = avg_margin(profit_df)
 
 charts = [
@@ -27,10 +28,28 @@ charts = [
 
 kpis = [
     ('Avg Daily Revenue', f"${daily_revenue:.0f}"),
-    ('Top Item', top_item),
-    ('Avg Margin', f"{margin:.1f}%"),
+    ('Most Profitable Item', top_item),
+    ('Avg Margin After Food Cost', f"{margin:.1f}%"),
+    ('Menu Items', f"{len(menu_df)}"),
 ]
 
 save_html(charts, 'Restaurant Profitability Analysis', kpis, 'outputs/restaurant_dashboard.html')
 
-print(f"Avg Daily Revenue: ${daily_revenue:.0f} | Top item: {top_item} | Avg margin: {margin:.1f}%")
+print(f"Restaurant Profitability — {len(menu_df)} menu items, {sales_df['date'].nunique()} days of sales")
+print(f"Avg daily revenue: ${daily_revenue:,.0f} | Most profitable item: {top_item} | "
+      f"Avg margin after food cost: {margin:.1f}%")
+
+print("\nTop 5 items by total profit:")
+print(profit_df.head(5)[['name', 'category', 'qty_sold', 'revenue', 'profit', 'margin_pct']]
+      .round(0).to_string(index=False))
+
+cat = profit_df.groupby('category').agg(revenue=('revenue', 'sum'), profit=('profit', 'sum'))
+cat['margin_pct'] = (cat['profit'] / cat['revenue'] * 100).round(1)
+print("\nRevenue and margin by category:")
+print(cat.sort_values('revenue', ascending=False).round(0).to_string())
+
+dow = sales_df.groupby('day_of_week')['revenue'].sum()
+days = sales_df.groupby('day_of_week')['date'].nunique()
+per_day = (dow / days).reindex(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'])
+print("\nAverage revenue per day of week:")
+print(per_day.round(0).to_string())
